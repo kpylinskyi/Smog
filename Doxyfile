@@ -1,0 +1,36 @@
+# Doxygen configuration. Run "doxygen" in the project folder.
+# The result is in docs/html/index.html.
+
+PROJECT_NAME           = "Smog"
+PROJECT_BRIEF          = "C++ code of the city simulation"
+OUTPUT_DIRECTORY       = docs
+
+# Read only the project code, not godot-cpp.
+INPUT                  = README.md src
+FILE_PATTERNS          = *.h *.cpp *.md
+RECURSIVE              = YES
+USE_MDFILE_AS_MAINPAGE = README.md
+STRIP_FROM_INC_PATH    = src
+
+# Show private members and static functions also.
+EXTRACT_PRIVATE        = YES
+EXTRACT_STATIC         = YES
+
+# Show the source code, and put a link to it on each page.
+SOURCE_BROWSER         = YES
+
+# Godot macros confuse Doxygen. Replace them with simple text.
+MACRO_EXPANSION        = YES
+EXPAND_ONLY_PREDEF     = YES
+SEARCH_INCLUDES        = NO
+PREDEFINED             = "GDCLASS(a,b)=" \
+                         GDE_EXPORT=
+
+# Print a warning for each element that has no comment.
+QUIET                  = YES
+WARN_NO_PARAMDOC       = YES
+
+GENERATE_HTML          = YES
+GENERATE_LATEX         = NO
+GENERATE_TREEVIEW      = YES
+HAVE_DOT               = NO

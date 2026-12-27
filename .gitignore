@@ -1,0 +1,13 @@
+.venv/
+.sconsign.dblite
+compile_commands.json
+*.o
+*.os
+*.obj
+*.pdb
+game/.godot/
+game/bin/
+docs/
+
+debug/*
+!debug/debug.entitlements

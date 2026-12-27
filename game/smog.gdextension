@@ -1,0 +1,16 @@
+[configuration]
+
+entry_symbol = "smog_library_init"
+compatibility_minimum = "4.8"
+reloadable = true
+
+[libraries]
+
+macos.debug = "res://bin/libsmog.macos.template_debug.arm64.dylib"
+macos.release = "res://bin/libsmog.macos.template_release.arm64.dylib"
+
+windows.debug.x86_64 = "res://bin/libsmog.windows.template_debug.x86_64.dll"
+windows.release.x86_64 = "res://bin/libsmog.windows.template_release.x86_64.dll"
+
+linux.debug.x86_64 = "res://bin/libsmog.linux.template_debug.x86_64.so"
+linux.release.x86_64 = "res://bin/libsmog.linux.template_release.x86_64.so"
