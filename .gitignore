@@ -1,3 +1,5 @@
+.DS_Store
+
 .venv/
 .sconsign.dblite
 compile_commands.json
