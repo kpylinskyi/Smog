@@ -56,5 +56,6 @@ Open `docs/html/index.html`. For the GDScript classes, press F1 in the Godot edi
 ## Folders
 
 - `game/`: the Godot project
+- `game/assets/`: models, textures and sounds (submodule)
 - `src/`: the C++ code
 - `godot-cpp/`: the C++ library for Godot (submodule)
