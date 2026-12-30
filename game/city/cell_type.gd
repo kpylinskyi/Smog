@@ -5,6 +5,7 @@ extends Resource
 
 ## One letter in the text map.
 @export var letter: String = "h"
+## The name of the cell type in the map painter.
 @export var label: String = "Houses"
 ## The color of the cell in the map painter.
 @export var color: Color = Color.GRAY

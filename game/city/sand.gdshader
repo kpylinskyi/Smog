@@ -3,18 +3,24 @@ shader_type spatial;
 
 /** The height of the water, in meters. */
 uniform float water_height = -2.0;
+/** The color of dry sand. */
 uniform vec3 sand_color : source_color = vec3(0.62, 0.53, 0.38);
+/** The color of sand near the water. */
 uniform vec3 wet_color : source_color = vec3(0.36, 0.30, 0.21);
 /** 0 is dry and 1 is rain. day_night.gd changes it. */
 uniform float wet : hint_range(0.0, 1.0) = 0.0;
+/** The small spots in the sand. The shader uses only the red channel. */
 uniform sampler2D grain : filter_linear_mipmap_anisotropic, repeat_enable;
 
+/** The position of the pixel in the world. */
 varying vec3 place;
 
+/** Sends the position in the world to fragment(). */
 void vertex() {
 	place = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 }
 
+/** Paints the sand, the wet edge and the foam. */
 void fragment() {
 	float dirt = texture(grain, place.xz * 0.13).r * texture(grain, place.zx * 0.031).r;
 	// The waves move the edge of the water up and down.

@@ -7,6 +7,7 @@ extends Node3D
 ## a shape with four sides and not a square. Two cells use the same junctions, so their
 ## streets always meet.
 
+## The distance between two junctions before the streets bend, in meters.
 const CELL := 54.0
 ## The height of one floor. The shader has the same value.
 const FLOOR := 3.5
@@ -14,6 +15,7 @@ const FLOOR := 3.5
 const STREET_HALF := 7.0
 ## The distance from the buildings to the props. They stand near the road.
 const PROP_OUT := 2.5
+## The distance from the center of a street to the curb, in meters.
 const ROAD_HALF := 4.0
 ## A junction with fewer streets has no crosswalks, lights or signs.
 const CROSSWALK_STREETS := 3
@@ -29,17 +31,22 @@ const YARD_SPACE := 1.6
 const PARTS := 6
 ## The walls and the beaches go down to this height. The water is higher.
 const SEA_FLOOR := -4.0
+## The height of the side of a bridge, in meters.
 const BRIDGE_THICKNESS := 0.9
 ## A round corner of a coast road has this number of straight parts.
 const ROUND_PARTS := 6
 ## The sand goes down in the last part of a beach. This is the length of that part.
 const BEACH_END := 26.0
+## The height of the rails at the water, in meters.
 const RAIL_HEIGHT := 1.1
 ## The builder finds new cell types in this folder.
 const CELL_FOLDER := "res://city/cells/"
 
-## The shader uses these numbers for a side without a street.
+## This side has no street, and no other street uses its first junction. The shader needs this
+## number.
 const NO_JUNCTION := -1.0
+## This side has no street, but other streets use its first junction. The shader needs this
+## number.
 const NO_STREET := -2.0
 
 ## Letters that have no cell type.
@@ -53,9 +60,11 @@ const BRIDGE_SOUTH := "|"
 
 ## All kinds of cells that the map can use. ~ is water, . is a beach, - and | are bridges.
 @export var cell_types: Array[CellType] = []
+## The map of the city. Each row of text is one row of cells, from north to south.
 @export_multiline var map: String = "hhoh\nhoto\nhopt\n~~~~\nhhoh"
 ## The height of each street from north to south. You need one value more than rows.
 @export var levels: PackedFloat32Array = [9.0, 5.0, 1.0, 0.0, 0.0, 0.0]
+## The start value of the random numbers. The same value always makes the same city.
 @export var city_seed: int = 1
 
 @export_group("Streets")
@@ -71,17 +80,23 @@ const BRIDGE_SOUTH := "|"
 @export_range(15.0, 45.0) var beach_length: float = 34.0
 ## The middle of a bridge is higher than its ends, in meters.
 @export_range(0.0, 3.0) var bridge_arch: float = 1.5
+## The material of the beaches.
 @export var sand: Material
+## The material of the rails.
 @export var rail: Material
 
 @export_group("Look")
+## The material of the simple boxes. Cell types without building scenes use it.
 @export var facade: ShaderMaterial
+## The material of streets, pavements and blocks. A cell type can have a different one.
 @export var ground: Material
 ## Lights and signs at the junctions. All four roads into one junction get the same scene.
 ## The +Z side of the scene looks to the road. Cars come from its +X side.
 @export var junction_props: Array[PackedScene] = []
+## The button in the Inspector that builds the city.
 @export_tool_button("Build", "Reload") var build_button: Callable = build
 
+## Selects the buildings and their sizes.
 var _random := RandomNumberGenerator.new()
 ## Selects the small things. They do not change the selection of the buildings.
 var _details := RandomNumberGenerator.new()
@@ -119,6 +134,7 @@ class Block:
 		var out := outward(side)
 		return atan2(out.x, out.z)
 
+	## The length of one side of the land, in meters.
 	func length(side: int) -> float:
 		return _flat(inner[side]).distance_to(_flat(inner[(side + 1) % 4]))
 
@@ -145,17 +161,21 @@ class Block:
 		second -= lerpf(STREET_HALF, (outer[next] - inner[next]).dot(way), out)
 		return clampf(((point - outer[side]).dot(way) - first) / (second - first), 0.0, 1.0)
 
+	## Gives the land as a flat shape. Its X and Y are the X and Z of the world.
 	func land() -> PackedVector2Array:
 		return PackedVector2Array([_flat(inner[0]), _flat(inner[1]), _flat(inner[2]),
 				_flat(inner[3])])
 
+	## Gives the middle of the land.
 	func center() -> Vector3:
 		return (inner[0] + inner[1] + inner[2] + inner[3]) * 0.25
 
+	## Removes the height of a point.
 	static func _flat(point: Vector3) -> Vector2:
 		return Vector2(point.x, point.z)
 
 
+## Removes the old city, and builds a new city from the map.
 func build() -> void:
 	for child in get_children():
 		remove_child(child)
@@ -226,6 +246,7 @@ func _get_letter(x: int, z: int) -> String:
 	return rows[z][x]
 
 
+## Returns true if a cell is not water, a beach or a bridge.
 func _is_land(x: int, z: int) -> bool:
 	return not _get_letter(x, z) in [WATER, BEACH, BRIDGE_EAST, BRIDGE_SOUTH]
 
@@ -252,6 +273,7 @@ func _is_painted_bridge(x: int, z: int, side: int) -> bool:
 	return _get_letter(x, z) == (BRIDGE_EAST if side == 0 else BRIDGE_SOUTH)
 
 
+## Returns true if the letters of the map make a street here. "side" is 0 or 1.
 func _is_painted_street(x: int, z: int, side: int) -> bool:
 	var other := _get_other(x, z, side)
 	return _is_land(x, z) or _is_land(other.x, other.y) or _is_painted_bridge(x, z, side)
@@ -268,6 +290,7 @@ func _is_joint(x: int, z: int, side: int) -> bool:
 	return _is_painted_junction(x, z) and _is_painted_junction(end.x, end.y)
 
 
+## Returns true if the letters of the map make a street at this junction.
 func _is_painted_junction(x: int, z: int) -> bool:
 	return _is_painted_street(x, z, 0) or _is_painted_street(x, z, 1) \
 			or _is_painted_street(x - 1, z, 0) or _is_painted_street(x, z - 1, 1)
@@ -363,6 +386,7 @@ func _get_crosswalk(junction: Vector2i, street: Vector2i) -> float:
 	return corner + CROSSWALK_SPACE
 
 
+## Gives the flat direction from one junction to a different junction.
 func _get_way(from: Vector2i, to: Vector2i) -> Vector3:
 	var line := get_junction(to.x, to.y) - get_junction(from.x, from.y)
 	return Vector3(line.x, 0.0, line.z).normalized()
@@ -699,6 +723,7 @@ func _add_surface(mesh: ArrayMesh, tool: SurfaceTool, material: Material) -> voi
 	mesh.surface_set_material(mesh.get_surface_count() - 1, material)
 
 
+## Adds a shape with four points as two triangles.
 func _add_quad(tool: SurfaceTool, block: Block, points: Array[Vector3]) -> void:
 	_add_triangle(tool, block, [points[0], points[1], points[2]])
 	_add_triangle(tool, block, [points[0], points[2], points[3]])
@@ -949,6 +974,7 @@ func _add_yard(type: CellType, block: Block) -> void:
 		count += 1
 
 
+## Adds a scene to the city. "angle" is its turn around the vertical axis, in radians.
 func _add_scene(scene: PackedScene, place: Vector3, angle: float) -> void:
 	var node: Node3D = scene.instantiate()
 	node.position = place
@@ -980,6 +1006,7 @@ func _divide(area: Rect2, longest: float) -> Array[Rect2]:
 	return _divide(first, longest) + _divide(second, longest)
 
 
+## Adds a simple building with a collision shape on the layer "buildings".
 func _add_box(label: String, place: Vector3, size: Vector3) -> void:
 	var box := CSGBox3D.new()
 	box.name = label

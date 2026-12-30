@@ -2,11 +2,15 @@
 extends EditorPlugin
 ## Adds four buttons to the 3D editor for CityGraph nodes.
 
+## The row of buttons above the 3D view.
 var toolbar: HBoxContainer
+## When this button is on, each click in the 3D view adds a point.
 var add_button: Button
+## The graph that the buttons change.
 var graph: CityGraph
 
 
+## Starts the plugin, and adds the buttons to the menu of the 3D view.
 func _enter_tree() -> void:
 	toolbar = HBoxContainer.new()
 	toolbar.hide()
@@ -18,28 +22,33 @@ func _enter_tree() -> void:
 	add_control_to_container(CONTAINER_SPATIAL_EDITOR_MENU, toolbar)
 
 
+## Stops the plugin, and removes the buttons.
 func _exit_tree() -> void:
 	remove_control_from_container(CONTAINER_SPATIAL_EDITOR_MENU, toolbar)
 	toolbar.queue_free()
 
 
-# Godot asks if this plugin works with the selected object.
+## Godot asks if this plugin works with the selected object.
 func _handles(object: Object) -> bool:
 	return _graph_of(object) != null
 
 
+## Godot gives the selected object. The plugin keeps its graph.
 func _edit(object: Object) -> void:
 	var found := _graph_of(object)
 	if found != null:
 		graph = found
 
 
+## Shows the buttons only when a graph or one of its points is selected.
 func _make_visible(visible: bool) -> void:
 	toolbar.visible = visible
 	if not visible:
 		add_button.button_pressed = false
 
 
+## Receives the mouse clicks in the 3D view. The result tells Godot if the plugin used the
+## click.
 func _forward_3d_gui_input(camera: Camera3D, event: InputEvent) -> int:
 	var click := event as InputEventMouseButton
 	if not add_button.button_pressed or not is_instance_valid(graph) or click == null:
@@ -80,6 +89,8 @@ func add_point(world_position: Vector3) -> GraphPoint:
 	return point
 
 
+## Looks for problems in the graph. The details go to the Output panel, and a short message
+## appears in the editor.
 func check_graph() -> void:
 	if not is_instance_valid(graph):
 		return
@@ -95,6 +106,7 @@ func check_graph() -> void:
 				% problems.size(), EditorToaster.SEVERITY_WARNING)
 
 
+## Gives the selected points of the current graph, in the order of the selection.
 func selected_points() -> Array[GraphPoint]:
 	var result: Array[GraphPoint] = []
 	for node in EditorInterface.get_selection().get_selected_nodes():
@@ -103,7 +115,8 @@ func selected_points() -> Array[GraphPoint]:
 	return result
 
 
-# Connects the selected points in the order of the selection.
+## Connects or disconnects the selected points, in the order of the selection. Command+Z
+## restores the old links.
 func _change_links(connect_them: bool) -> void:
 	var selected := selected_points()
 	if selected.size() < 2:
@@ -118,6 +131,8 @@ func _change_links(connect_them: bool) -> void:
 	undo.commit_action()
 
 
+## Records a new link list for [param from] in the undo history. The list contains [param to]
+## only if [param linked] is true.
 func _record_links(
 		undo: EditorUndoRedoManager, from: GraphPoint, to: GraphPoint, linked: bool) -> void:
 	var new_links: Array[GraphPoint] = from.links.duplicate()
@@ -128,6 +143,7 @@ func _record_links(
 	undo.add_undo_property(from, "links", from.links.duplicate())
 
 
+## Adds one button to the toolbar. An empty [param action] makes a button without a function.
 func _add_button(text: String, action: Callable) -> Button:
 	var button := Button.new()
 	button.text = text
@@ -138,6 +154,8 @@ func _add_button(text: String, action: Callable) -> Button:
 	return button
 
 
+## Gives the graph of a selected object: the graph itself, or the parent of a point. Other
+## objects give null.
 func _graph_of(object: Object) -> CityGraph:
 	if object is CityGraph:
 		return object

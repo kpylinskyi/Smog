@@ -22,19 +22,23 @@ extends CanvasLayer
 ## This key switches the look on and off in the game.
 @export var toggle_key: Key = KEY_P
 
+## The rectangle with the shader. It covers the full screen.
 @onready var _screen: ColorRect = $Screen
 
 
+## Updates the look when the window changes its size, and when the layer goes on or off.
 func _ready() -> void:
 	get_viewport().size_changed.connect(_update)
 	visibility_changed.connect(_update)
 	_update()
 
 
+## Gives the 3D view its normal resolution again.
 func _exit_tree() -> void:
 	_set_scale(1)
 
 
+## Switches the look on and off with the key.
 func _unhandled_key_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo \
 			and event.physical_keycode == toggle_key:
@@ -46,6 +50,7 @@ func get_pixel_size() -> int:
 	return maxi(1, roundi(float(get_viewport().get_visible_rect().size.y) / lines))
 
 
+## Sends the settings to the 3D view and to the shader.
 func _update() -> void:
 	if not is_node_ready() or not is_inside_tree():
 		return

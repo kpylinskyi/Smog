@@ -8,10 +8,12 @@ const HEIGHT := 11.0
 const FORWARD := 7.0
 
 
+## The drops use positions in the world, and do not turn with the parent node.
 func _ready() -> void:
 	top_level = true
 
 
+## Moves the place where new drops start. It is above the camera and in front of it.
 func _process(_delta: float) -> void:
 	var camera := get_viewport().get_camera_3d()
 	if camera == null or not emitting:

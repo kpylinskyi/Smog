@@ -25,6 +25,7 @@ const STREET_MATERIALS: Array[String] = [
 	"res://assets/brick_town/materials/streets.tres",
 	"res://assets/brick_town/materials/streets_park.tres",
 ]
+## The material of the glass of the street lamps. It shines at night.
 const LAMP_MATERIAL := "res://city/lamp.tres"
 ## These materials become wet in the rain. The materials in the other lists also do.
 const WET_MATERIALS: Array[String] = [
@@ -42,6 +43,7 @@ const WET_MATERIALS: Array[String] = [
 const TREE_MATERIALS: Array[String] = [
 	"res://city/props/tree01.tres",
 ]
+## The scene with the falling drops.
 const RAIN_DROPS := preload("res://city/rain.tscn")
 
 ## The time of the day. 6 is the sunrise and 18 is the sunset.
@@ -52,6 +54,7 @@ const RAIN_DROPS := preload("res://city/rain.tscn")
 			_update()
 ## The length of a game day, in real minutes. 0 stops the time.
 @export_range(0.0, 60.0) var minutes_per_day: float = 12.0
+## The sky, the fog and the other light of the scene. This script changes it.
 @export var environment: Environment
 
 @export_group("Rain")
@@ -67,8 +70,11 @@ const RAIN_DROPS := preload("res://city/rain.tscn")
 @export_range(1.0, 120.0) var rain_start_time: float = 12.0
 ## The time that wet streets need to become dry, in seconds.
 @export_range(1.0, 300.0) var dry_time: float = 60.0
+## The fog in dry weather.
 @export var dry_fog_density: float = 0.001
+## The fog in heavy rain. A lower value lets you see farther.
 @export var rain_fog_density: float = 0.0045
+## The color of the fog in heavy rain.
 @export var rain_fog: Color = Color(0.50, 0.53, 0.55)
 
 @export_group("Wind")
@@ -86,21 +92,32 @@ const RAIN_DROPS := preload("res://city/rain.tscn")
 			_update_wind()
 
 @export_group("Colors")
+## The color of the sun during the day.
 @export var day_color: Color = Color(1.0, 0.97, 0.92)
+## The color of the sun near the horizon.
 @export var evening_color: Color = Color(1.0, 0.5, 0.22)
+## The color of the moon.
 @export var moon_color: Color = Color(0.66, 0.76, 1.0)
+## The color of the fog during the day.
 @export var day_fog: Color = Color(0.72, 0.71, 0.67)
+## The color of the fog at sunrise and at sunset.
 @export var evening_fog: Color = Color(0.72, 0.45, 0.32)
+## The color of the fog at night.
 @export var night_fog: Color = Color(0.16, 0.15, 0.17)
 
+## The game time since the last step, in hours.
 var _wait: float = 0.0
 ## The rain and the water on the streets at this moment.
 var _rain_now: float = 0.0
+## The water on the streets at this moment, from 0 to 1.
 var _wet_now: float = 0.0
+## The rain (X) and the water (Y) that the materials show now.
 var _shown_rain := Vector2.ZERO
+## The falling drops. They exist only in the game, and not in the editor.
 var _drops: GPUParticles3D
 
 
+## Starts with the weather and the time from the Inspector.
 func _ready() -> void:
 	_rain_now = rain
 	_wet_now = rain
@@ -110,6 +127,7 @@ func _ready() -> void:
 	_update()
 
 
+## Moves the weather and the time. In the editor, the time does not move.
 func _process(delta: float) -> void:
 	if Engine.is_editor_hint():
 		return
@@ -147,6 +165,7 @@ func get_window_light() -> float:
 			+ 0.35 * smoothstep(4.5, 5.8, hour) * (1.0 - smoothstep(6.0, 7.5, hour))
 
 
+## Calculates the light, the sky, the fog and all materials for the current time and weather.
 func _update() -> void:
 	# 1. The sun moves from east (+X) to west (-X). At noon, it is in the south (+Z).
 	var turn := (hour - 6.0) / 24.0 * TAU
@@ -210,6 +229,7 @@ func _update_wind() -> void:
 			material.set_shader_parameter(&"wet", _wet_now)
 
 
+## Turns the light. [param from] is the direction to the sun or to the moon.
 func _set_light(from: Vector3, color: Color, energy: float) -> void:
 	basis = Basis.looking_at(-from)
 	light_color = color

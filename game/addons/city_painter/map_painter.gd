@@ -3,6 +3,7 @@ class_name MapPainter
 extends VBoxContainer
 ## A small map. Select a brush, and paint the cells with the mouse.
 
+## The letter for water. It is the first brush, and it fills new rows and columns.
 const WATER := "~"
 ## The letters without a cell type. Each has a name and a color.
 const SPECIAL := {
@@ -11,16 +12,24 @@ const SPECIAL := {
 	CityBuilder.BRIDGE_EAST: ["Bridge west-east", Color(0.3, 0.5, 0.6)],
 	CityBuilder.BRIDGE_SOUTH: ["Bridge north-south", Color(0.3, 0.5, 0.6)],
 }
+## The size of one cell in the painter, in pixels.
 const CELL_SIZE := 34.0
 
+## The city that this painter changes.
 var _builder: CityBuilder
+## The undo history of the editor.
 var _undo_redo: EditorUndoRedoManager
+## The letter that the mouse paints.
 var _brush: String = WATER
+## The text of the map before the current stroke.
 var _old_map: String
+## The area with the colored cells.
 var _canvas := Control.new()
+## If this box is on, the city is built again after each stroke.
 var _build_at_once := CheckBox.new()
 
 
+## Prepares the painter for one city. Call it one time, before you show the painter.
 func setup(builder: CityBuilder, undo_redo: EditorUndoRedoManager) -> void:
 	_builder = builder
 	_builder.load_cell_types()
@@ -33,6 +42,7 @@ func setup(builder: CityBuilder, undo_redo: EditorUndoRedoManager) -> void:
 	_resize()
 
 
+## Adds one brush for each special letter and for each cell type.
 func _add_palette() -> void:
 	var palette := HFlowContainer.new()
 	var group := ButtonGroup.new()
@@ -44,6 +54,7 @@ func _add_palette() -> void:
 			_add_brush(palette, group, type.letter, type.label, type.color)
 
 
+## Adds one button to the palette. Only one button in [param group] can be on.
 func _add_brush(palette: Control, group: ButtonGroup, letter: String, label: String,
 		color: Color) -> void:
 	var button := Button.new()
@@ -56,6 +67,7 @@ func _add_brush(palette: Control, group: ButtonGroup, letter: String, label: Str
 	palette.add_child(button)
 
 
+## Adds the buttons that change the size of the map, and the box for the automatic build.
 func _add_tools() -> void:
 	var tools := HFlowContainer.new()
 	add_child(tools)
@@ -70,10 +82,12 @@ func _add_tools() -> void:
 	tools.add_child(_build_at_once)
 
 
+## Gives the rows of the map, from north to south.
 func _rows() -> PackedStringArray:
 	return _builder.map.split("\n", false)
 
 
+## Changes the size of the canvas to the size of the map, and draws it again.
 func _resize() -> void:
 	var rows := _rows()
 	var longest := 0
@@ -83,6 +97,7 @@ func _resize() -> void:
 	_canvas.queue_redraw()
 
 
+## Draws each cell with its color and its letter. A letter without a type is black.
 func _draw_map() -> void:
 	var font := get_theme_default_font()
 	var rows := _rows()
@@ -101,6 +116,7 @@ func _draw_map() -> void:
 					HORIZONTAL_ALIGNMENT_CENTER, area.size.x, 16, Color.WHITE)
 
 
+## Paints while the left mouse button is down. When the button goes up, the stroke is complete.
 func _on_input(event: InputEvent) -> void:
 	var button := event as InputEventMouseButton
 	if button != null and button.button_index == MOUSE_BUTTON_LEFT:
@@ -114,6 +130,7 @@ func _on_input(event: InputEvent) -> void:
 		_paint(motion.position)
 
 
+## Writes the letter of the brush into the cell at [param place], in pixels of the canvas.
 func _paint(place: Vector2) -> void:
 	var cell := Vector2i((place / CELL_SIZE).floor())
 	var rows := _rows()
@@ -125,6 +142,8 @@ func _paint(place: Vector2) -> void:
 	_canvas.queue_redraw()
 
 
+## Adds or removes one row or one column. X changes the columns and Y changes the rows. New
+## cells are water.
 func _change_size(change: Vector2i) -> void:
 	var old_map := _builder.map
 	var rows := _rows()

@@ -4,14 +4,21 @@ extends Node3D
 ## A graph for agents: child GraphPoint nodes and the links between them.
 ## The pavement uses one CityGraph. Roads can use a second one later.
 
+## PAVEMENT is a graph for people. ROAD is a graph for cars.
 enum Kind { PAVEMENT, ROAD }
 
+## The color of correct edges and points.
 const COLOR_GOOD := Color(0.1, 0.8, 0.4)
+## The color of edges that go through a building.
 const COLOR_BLOCKED := Color(1.0, 0.15, 0.1)
+## The color of points without a route to the main group.
 const COLOR_LONELY := Color(1.0, 0.6, 0.0)
+## Two points that are nearer than this are an error, in meters.
 const MIN_POINT_DISTANCE := 0.5
+## The height of the test rays above the points, in meters.
 const RAY_HEIGHT := 1.0
 
+## The agents that use this graph.
 @export var kind: Kind = Kind.PAVEMENT
 ## Free width that an agent needs, in meters.
 @export_range(0.2, 3.0, 0.1) var agent_width: float = 0.8
@@ -19,18 +26,24 @@ const RAY_HEIGHT := 1.0
 @export_range(5.0, 100.0, 1.0) var max_edge_length: float = 45.0
 ## Physics layers that block an edge. Value 2 is layer 2, "buildings".
 @export_flags_3d_physics var obstacle_mask: int = 2
+## Shows the points and the edges as lines.
 @export var draw_lines: bool = true:
 	set(value):
 		draw_lines = value
 		_drawn_state = 0
 
+## The edges that go through a building. find_problems() fills this list.
 var blocked_edges: Array[Vector2i] = []
+## The indexes of points without a route to the main group. find_problems() fills this list.
 var lonely_points: PackedInt32Array = []
 
+## Shows the lines of the graph. It is not saved with the scene.
 var _lines: MeshInstance3D
+## The state of the graph when the lines were drawn. 0 draws them again.
 var _drawn_state: int = 0
 
 
+## Prepares the mesh for the lines. You can see the lines through buildings.
 func _ready() -> void:
 	_lines = MeshInstance3D.new()
 	_lines.mesh = ImmediateMesh.new()
@@ -43,6 +56,7 @@ func _ready() -> void:
 	add_child(_lines, false, INTERNAL_MODE_FRONT)
 
 
+## Keeps the lines correct while you move points in the editor.
 func _process(_delta: float) -> void:
 	# Draw again only when a point or a link changed.
 	var state := _state_hash()
@@ -51,6 +65,7 @@ func _process(_delta: float) -> void:
 		_draw_graph()
 
 
+## Gives all points of the graph. The position in this list is the index of a point.
 func get_points() -> Array[GraphPoint]:
 	var result: Array[GraphPoint] = []
 	for child in get_children():
@@ -187,6 +202,7 @@ func find_problems() -> PackedStringArray:
 	return problems
 
 
+## Gives one number for the full graph. The number changes when a point or a link changes.
 func _state_hash() -> int:
 	var parts := [draw_lines, blocked_edges, lonely_points, get_edges()]
 	for point in get_points():
@@ -194,6 +210,7 @@ func _state_hash() -> int:
 	return hash(parts)
 
 
+## Draws each edge as a line, and each point as a short vertical line.
 func _draw_graph() -> void:
 	var mesh: ImmediateMesh = _lines.mesh
 	mesh.clear_surfaces()

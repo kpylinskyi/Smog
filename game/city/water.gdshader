@@ -3,20 +3,25 @@ shader_type spatial;
 
 #include "res://assets/shaders/variation.gdshaderinc"
 
+/** The color of dark water, between the waves. */
 uniform vec3 deep_color : source_color = vec3(0.050, 0.095, 0.100);
+/** The color of light water, at the top of the waves. */
 uniform vec3 light_color : source_color = vec3(0.095, 0.150, 0.140);
 /** The height of the waves. 0 is a mirror. */
 uniform float wave_strength : hint_range(0.0, 2.0) = 0.4;
 /** The size of the waves. A higher value makes them longer. */
 uniform float wave_size : hint_range(0.3, 4.0) = 1.0;
+/** The speed of the waves. 0 stops them. */
 uniform float wave_speed : hint_range(0.0, 3.0) = 1.0;
 /** 0 is dry and 1 is rain. day_night.gd changes it. */
 uniform float wet : hint_range(0.0, 1.0) = 0.0;
 /** Makes the surface larger, so the sea reaches the horizon. */
 uniform float surface_scale : hint_range(1.0, 6.0) = 3.0;
 
+/** The position of the pixel in the world. */
 varying vec3 place;
 
+/** Makes the surface larger, and sends the position in the world to fragment(). */
 void vertex() {
 	VERTEX.xz *= surface_scale;
 	place = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
@@ -33,6 +38,7 @@ float get_height(vec2 point, float time) {
 	return height;
 }
 
+/** Calculates the direction of the surface from the waves and the rain, and then the color. */
 void fragment() {
 	vec2 point = place.xz / wave_size;
 	float time = TIME * wave_speed;

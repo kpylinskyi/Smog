@@ -4,17 +4,21 @@ shader_type sky;
 
 #include "res://assets/shaders/variation.gdshaderinc"
 
+/** The color of the sky above the city during the day. */
 uniform vec3 top_color : source_color = vec3(0.27, 0.40, 0.55);
+/** The color of the haze near the horizon during the day. */
 uniform vec3 horizon_color : source_color = vec3(0.76, 0.75, 0.70);
 /** The color under the horizon. It is similar to far water. */
 uniform vec3 ground_color : source_color = vec3(0.45, 0.50, 0.51);
 /** A high value makes the haze above the city thicker. */
 uniform float haze : hint_range(0.0, 1.0) = 0.7;
+/** The color of the clouds during the day. */
 uniform vec3 cloud_color : source_color = vec3(0.93, 0.92, 0.89);
 /** 0 is a clear sky. 1 is a sky full of clouds. */
 uniform float clouds : hint_range(0.0, 1.0) = 0.45;
 /** The size of the sun, in degrees. The real sun has 0.5 degrees. */
 uniform float sun_size : hint_range(0.1, 5.0) = 1.6;
+/** The strength of the light around the sun. */
 uniform float sun_glow : hint_range(0.0, 2.0) = 0.8;
 /** 0 is the day and 1 is the night. day_night.gd changes it. */
 uniform float night : hint_range(0.0, 1.0) = 0.0;
@@ -22,12 +26,16 @@ uniform float night : hint_range(0.0, 1.0) = 0.0;
 uniform float evening : hint_range(0.0, 1.0) = 0.0;
 /** 1 is a rainy sky without sun. day_night.gd changes it. */
 uniform float rain : hint_range(0.0, 1.0) = 0.0;
+/** The color of the rain clouds during the day. */
 uniform vec3 rain_color : source_color = vec3(0.60, 0.63, 0.65);
+/** The color of the sky at night. */
 uniform vec3 night_color : source_color = vec3(0.13, 0.17, 0.29);
 /** The lights of the city make the haze orange at night. */
 uniform vec3 city_glow : source_color = vec3(0.52, 0.38, 0.29);
+/** The color of the sky near the sun at sunrise and at sunset. */
 uniform vec3 evening_color : source_color = vec3(1.0, 0.42, 0.16);
 
+/** Calculates the color of the sky in one direction. The parts come from back to front. */
 void sky() {
 	float height = EYEDIR.y;
 	// 1. The haze makes the lower part of the sky light.
