@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/street/props/traffic_light.tscn" id="1_2tsnb"]
+[ext_resource type="PackedScene" path="res://assets/street/props/pedestrian_light.tscn" id="2_xo6cb"]
+[ext_resource type="PackedScene" path="res://city/props/street_lamp.tscn" id="3_xo6cb"]
+
+[node name="JunctionLights" type="Node3D" unique_id=2073656204]
+
+[node name="TrafficLight" parent="." unique_id=510585957 instance=ExtResource("1_2tsnb")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+
+[node name="PedestrianLight" parent="." unique_id=1838107928 instance=ExtResource("2_xo6cb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 0, 0)
+
+[node name="StreetLamp" parent="." unique_id=844420905 instance=ExtResource("3_xo6cb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 0, -0.1)

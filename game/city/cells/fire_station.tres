@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="CellType" format=3]
+
+[ext_resource type="PackedScene" path="res://assets/brick_town/buildings/building_03.tscn" id="1_8yc0f"]
+[ext_resource type="PackedScene" path="res://assets/brick_town/buildings/building_07.tscn" id="2_ahfmk"]
+[ext_resource type="PackedScene" path="res://assets/brick_town/buildings/building_08.tscn" id="3_sje8e"]
+[ext_resource type="PackedScene" path="res://assets/brick_town/buildings/building_13.tscn" id="4_nncj8"]
+[ext_resource type="PackedScene" path="res://assets/brick_town/buildings/building_19.tscn" id="5_asvie"]
+[ext_resource type="PackedScene" path="res://assets/brick_town/buildings/building_20.tscn" id="6_bx6kx"]
+[ext_resource type="PackedScene" path="res://assets/brick_town/buildings/building_21.tscn" id="7_eta2c"]
+[ext_resource type="PackedScene" path="res://assets/brick_town/buildings/building_25.tscn" id="8_6l7jd"]
+[ext_resource type="PackedScene" path="res://assets/brick_town/buildings/building_26.tscn" id="9_fmvte"]
+[ext_resource type="PackedScene" path="res://assets/brick_town/buildings/building_30.tscn" id="10_ouyui"]
+[ext_resource type="PackedScene" path="res://assets/brick_town/buildings/building_01.tscn" id="11_ve3vn"]
+[ext_resource type="PackedScene" path="res://assets/brick_town/buildings/building_02.tscn" id="12_e0imv"]
+[ext_resource type="PackedScene" path="res://assets/brick_town/buildings/building_04.tscn" id="13_r682c"]
+[ext_resource type="PackedScene" path="res://assets/emergency/fire_station.tscn" id="14_s2x6r"]
+[ext_resource type="Script" path="res://city/cell_type.gd" id="15_itaqc"]
+
+[resource]
+script = ExtResource("15_itaqc")
+letter = "F"
+label = "Fire station"
+color = Color(0.8, 0.25, 0.2, 1)
+buildings = Array[PackedScene]([ExtResource("1_8yc0f"), ExtResource("2_ahfmk"), ExtResource("3_sje8e"), ExtResource("4_nncj8"), ExtResource("5_asvie"), ExtResource("6_bx6kx"), ExtResource("7_eta2c"), ExtResource("8_6l7jd"), ExtResource("9_fmvte"), ExtResource("10_ouyui"), ExtResource("11_ve3vn"), ExtResource("12_e0imv"), ExtResource("13_r682c")])
+place = ExtResource("14_s2x6r")
+place_at_street = true
+yard_prop_count = 0

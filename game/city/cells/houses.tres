@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="CellType" format=3]
+
+[ext_resource type="PackedScene" path="res://city/props/tree.tscn" id="1_bl6yk"]
+[ext_resource type="PackedScene" path="res://assets/brick_town/buildings/building_03.tscn" id="1_iqjhj"]
+[ext_resource type="PackedScene" path="res://assets/brick_town/buildings/building_07.tscn" id="2_4f0yf"]
+[ext_resource type="Script" path="res://city/cell_type.gd" id="2_h5c2u"]
+[ext_resource type="PackedScene" path="res://assets/brick_town/buildings/building_08.tscn" id="3_k0mou"]
+[ext_resource type="PackedScene" path="res://assets/brick_town/buildings/building_13.tscn" id="4_0vknx"]
+[ext_resource type="PackedScene" path="res://assets/brick_town/buildings/building_19.tscn" id="5_mwgq8"]
+[ext_resource type="PackedScene" path="res://assets/brick_town/buildings/building_20.tscn" id="6_kxu62"]
+[ext_resource type="PackedScene" path="res://assets/brick_town/buildings/building_21.tscn" id="7_xx00f"]
+[ext_resource type="PackedScene" path="res://assets/brick_town/buildings/building_25.tscn" id="8_ix4ev"]
+[ext_resource type="PackedScene" path="res://assets/brick_town/buildings/building_26.tscn" id="9_jhl75"]
+[ext_resource type="PackedScene" path="res://assets/brick_town/buildings/building_30.tscn" id="10_h04mh"]
+[ext_resource type="PackedScene" path="res://assets/brick_town/buildings/building_01.tscn" id="11_w6224"]
+[ext_resource type="PackedScene" path="res://assets/brick_town/buildings/building_02.tscn" id="12_ystif"]
+[ext_resource type="PackedScene" path="res://assets/brick_town/buildings/building_04.tscn" id="13_pgf2l"]
+[ext_resource type="PackedScene" path="res://city/props/yard_trash.tscn" id="16_mwgq8"]
+[ext_resource type="PackedScene" path="res://city/props/yard_pallets.tscn" id="17_kxu62"]
+[ext_resource type="PackedScene" path="res://assets/street/props/table_a_6.tscn" id="18_xx00f"]
+[ext_resource type="PackedScene" path="res://assets/street/props/table_b_6.tscn" id="19_ix4ev"]
+
+[resource]
+script = ExtResource("2_h5c2u")
+color = Color(0.62, 0.42, 0.3, 1)
+heights = Vector2(8, 16)
+buildings = Array[PackedScene]([ExtResource("1_iqjhj"), ExtResource("2_4f0yf"), ExtResource("3_k0mou"), ExtResource("4_0vknx"), ExtResource("5_mwgq8"), ExtResource("6_kxu62"), ExtResource("7_xx00f"), ExtResource("8_ix4ev"), ExtResource("9_jhl75"), ExtResource("10_h04mh"), ExtResource("11_w6224"), ExtResource("12_ystif"), ExtResource("13_pgf2l")])
+props = Array[PackedScene]([ExtResource("1_bl6yk")])
+prop_distance = 20.0
+yard_props = Array[PackedScene]([ExtResource("16_mwgq8"), ExtResource("17_kxu62"), ExtResource("18_xx00f"), ExtResource("19_ix4ev")])

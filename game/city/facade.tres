@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://h5nw2cdr8a07"]
+
+[ext_resource type="Shader" uid="uid://c3apcx41xt62c" path="res://city/facade.gdshader" id="1_scj1r"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_scj1r")
+shader_parameter/night = 0.0

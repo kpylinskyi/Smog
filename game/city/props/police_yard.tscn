@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/cars/large_sedan_police_taxi/Car5_Police.obj" id="1_djhgb"]
+
+[node name="PoliceYard" type="Node3D" unique_id=1831878368]
+
+[node name="Car0" type="MeshInstance3D" parent="." unique_id=1655856834]
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, -6, 0, 0)
+mesh = ExtResource("1_djhgb")
+
+[node name="Car1" type="MeshInstance3D" parent="." unique_id=1809860010]
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 0, 0, 0)
+mesh = ExtResource("1_djhgb")
+
+[node name="Car2" type="MeshInstance3D" parent="." unique_id=2059116541]
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 6, 0, 0)
+mesh = ExtResource("1_djhgb")

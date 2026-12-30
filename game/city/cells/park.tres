@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CellType" format=3]
+
+[ext_resource type="PackedScene" path="res://city/props/tree.tscn" id="1_m8j5d"]
+[ext_resource type="Material" path="res://assets/brick_town/materials/streets_park.tres" id="1_sw30r"]
+[ext_resource type="Script" path="res://city/cell_type.gd" id="2_sw30r"]
+[ext_resource type="PackedScene" path="res://assets/street/props/table_a_4.tscn" id="4_6joba"]
+[ext_resource type="PackedScene" path="res://assets/street/props/table_a_6.tscn" id="5_xp42u"]
+[ext_resource type="PackedScene" path="res://assets/street/props/table_b_6.tscn" id="6_p0b7f"]
+
+[resource]
+script = ExtResource("2_sw30r")
+letter = "p"
+label = "Park"
+color = Color(0.3, 0.5, 0.25, 1)
+ground = ExtResource("1_sw30r")
+props = Array[PackedScene]([ExtResource("1_m8j5d")])
+prop_distance = 8.0
+yard_props = Array[PackedScene]([ExtResource("4_6joba"), ExtResource("5_xp42u"), ExtResource("6_p0b7f")])
+yard_prop_count = 7

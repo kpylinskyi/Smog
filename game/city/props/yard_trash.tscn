@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/street/props/dumpster_a_2.tscn" id="1_irkti"]
+[ext_resource type="PackedScene" path="res://assets/street/props/garbage_1.tscn" id="2_ky4ah"]
+[ext_resource type="PackedScene" path="res://assets/street/props/garbage_3.tscn" id="3_lqsca"]
+
+[node name="YardTrash" type="Node3D" unique_id=956462289]
+
+[node name="DumpsterA2" parent="." unique_id=886360530 instance=ExtResource("1_irkti")]
+
+[node name="Garbage1" parent="." unique_id=474728269 instance=ExtResource("2_ky4ah")]
+transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, -0.6, 0, 1.35)
+
+[node name="Garbage3" parent="." unique_id=1705525169 instance=ExtResource("3_lqsca")]
+transform = Transform3D(0.17364822, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, 0.17364822, 0.45, 0, 1.3)

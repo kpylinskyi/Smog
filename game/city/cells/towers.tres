@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="CellType" format=3]
+
+[ext_resource type="PackedScene" path="res://assets/towers/buildings/tower_01.tscn" id="1_8r631"]
+[ext_resource type="Script" path="res://city/cell_type.gd" id="1_gwk8b"]
+[ext_resource type="PackedScene" path="res://assets/towers/buildings/tower_02.tscn" id="2_vsxw3"]
+[ext_resource type="PackedScene" path="res://assets/towers/buildings/tower_03.tscn" id="3_jnfak"]
+[ext_resource type="PackedScene" path="res://assets/towers/buildings/tower_04.tscn" id="4_v633w"]
+
+[resource]
+script = ExtResource("1_gwk8b")
+letter = "t"
+label = "Towers"
+color = Color(0.42, 0.44, 0.5, 1)
+heights = Vector2(45, 90)
+longest_lot = 30.0
+buildings = Array[PackedScene]([ExtResource("1_8r631"), ExtResource("2_vsxw3"), ExtResource("3_jnfak"), ExtResource("4_v633w")])

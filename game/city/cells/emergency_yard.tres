@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="CellType" format=3 uid="uid://dhlxvvtmf8k7c"]
+
+[ext_resource type="PackedScene" path="res://assets/brick_town/buildings/building_01.tscn" id="1_x54qj"]
+[ext_resource type="Script" uid="uid://dhah5llc86l1m" path="res://city/cell_type.gd" id="2_mwhcb"]
+[ext_resource type="PackedScene" path="res://assets/brick_town/buildings/building_04.tscn" id="2_tnr85"]
+[ext_resource type="PackedScene" path="res://assets/brick_town/buildings/building_06.tscn" id="3_h7td7"]
+[ext_resource type="PackedScene" path="res://assets/brick_town/buildings/building_10.tscn" id="4_w1f0u"]
+[ext_resource type="PackedScene" path="res://assets/brick_town/buildings/building_11.tscn" id="5_sthmg"]
+[ext_resource type="PackedScene" path="res://assets/brick_town/buildings/building_15.tscn" id="6_y7jld"]
+[ext_resource type="PackedScene" path="res://assets/brick_town/buildings/building_18.tscn" id="7_0g3ag"]
+[ext_resource type="PackedScene" path="res://assets/brick_town/buildings/building_22.tscn" id="8_2jbgd"]
+[ext_resource type="PackedScene" path="res://assets/brick_town/buildings/building_23.tscn" id="9_wfcy0"]
+[ext_resource type="PackedScene" path="res://assets/brick_town/buildings/building_24.tscn" id="10_8ovbj"]
+[ext_resource type="PackedScene" path="res://assets/brick_town/buildings/building_27.tscn" id="11_odigj"]
+[ext_resource type="PackedScene" path="res://assets/brick_town/buildings/building_28.tscn" id="12_anida"]
+[ext_resource type="PackedScene" path="res://assets/brick_town/buildings/building_29.tscn" id="13_7e3gf"]
+[ext_resource type="PackedScene" path="res://assets/brick_town/buildings/building_12.tscn" id="14_7vu0p"]
+[ext_resource type="PackedScene" path="res://assets/brick_town/buildings/building_14.tscn" id="15_i1xux"]
+[ext_resource type="PackedScene" path="res://assets/emergency/police_station.tscn" id="16_bs2al"]
+
+[resource]
+script = ExtResource("2_mwhcb")
+letter = "E"
+label = "Police station"
+color = Color(0.2, 0.35, 0.7, 1)
+buildings = Array[PackedScene]([ExtResource("1_x54qj"), ExtResource("2_tnr85"), ExtResource("3_h7td7"), ExtResource("4_w1f0u"), ExtResource("5_sthmg"), ExtResource("6_y7jld"), ExtResource("7_0g3ag"), ExtResource("8_2jbgd"), ExtResource("9_wfcy0"), ExtResource("10_8ovbj"), ExtResource("11_odigj"), ExtResource("12_anida"), ExtResource("13_7e3gf"), ExtResource("14_7vu0p"), ExtResource("15_i1xux")])
+place = ExtResource("16_bs2al")
+place_at_street = true

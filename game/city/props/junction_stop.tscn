@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/street/props/pole_sign_1.tscn" id="1_jcpyq"]
+[ext_resource type="PackedScene" path="res://assets/street/props/pole_sign_4.tscn" id="2_w3hil"]
+[ext_resource type="PackedScene" path="res://city/props/street_lamp.tscn" id="3_w3hil"]
+
+[node name="JunctionStop" type="Node3D" unique_id=606502787]
+
+[node name="PoleSign1" parent="." unique_id=1041237267 instance=ExtResource("1_jcpyq")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+
+[node name="PoleSign4" parent="." unique_id=898016400 instance=ExtResource("2_w3hil")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 0, -0.3)
+
+[node name="StreetLamp" parent="." unique_id=844420905 instance=ExtResource("3_w3hil")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 0, -0.1)

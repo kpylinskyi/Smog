@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/street/props/dumpster_b_1.tscn" id="1_kx8wl"]
+[ext_resource type="PackedScene" path="res://assets/street/props/pallet_1.tscn" id="2_op7kt"]
+[ext_resource type="PackedScene" path="res://assets/street/props/pallet_2.tscn" id="3_k8yeu"]
+[ext_resource type="PackedScene" path="res://assets/street/props/wood.tscn" id="4_tanvm"]
+
+[node name="YardPallets" type="Node3D" unique_id=443008176]
+
+[node name="DumpsterB1" parent="." unique_id=1651533680 instance=ExtResource("1_kx8wl")]
+
+[node name="Pallet1" parent="." unique_id=1199733956 instance=ExtResource("2_op7kt")]
+transform = Transform3D(0.99026805, 0, 0.1391731, 0, 1, 0, -0.1391731, 0, 0.99026805, -0.5, 0, 1.35)
+
+[node name="Pallet2" parent="." unique_id=187992734 instance=ExtResource("3_k8yeu")]
+transform = Transform3D(0.9702957, 0, -0.2419219, 0, 1, 0, 0.2419219, 0, 0.9702957, -0.5, 0.14, 1.35)
+
+[node name="Wood" parent="." unique_id=362780098 instance=ExtResource("4_tanvm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 0, 1.3)

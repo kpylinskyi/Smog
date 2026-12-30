@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/street/props/road_block_1.tscn" id="1_vgbnl"]
+[ext_resource type="PackedScene" path="res://assets/street/props/road_block_3.tscn" id="2_0jxge"]
+[ext_resource type="PackedScene" path="res://assets/street/props/traffic_cone.tscn" id="3_jrfnv"]
+
+[node name="YardRoadworks" type="Node3D" unique_id=236229534]
+
+[node name="RoadBlock1" parent="." unique_id=1844904864 instance=ExtResource("1_vgbnl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
+
+[node name="RoadBlock3" parent="." unique_id=2127930676 instance=ExtResource("2_0jxge")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, -1)
+
+[node name="TrafficCone" parent="." unique_id=200776673 instance=ExtResource("3_jrfnv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 0, 1)
+
+[node name="TrafficCone2" parent="." unique_id=1511923980 instance=ExtResource("3_jrfnv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 0, -1)
