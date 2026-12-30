@@ -1,0 +1,51 @@
+[gd_resource type="Environment" format=3 uid="uid://bievriww3agog"]
+
+[ext_resource type="Shader" uid="uid://c2j4spw1pr24w" path="res://city/sky.gdshader" id="1"]
+
+[sub_resource type="ShaderMaterial" id="SkyMaterial"]
+shader = ExtResource("1")
+shader_parameter/top_color = Color(0.27, 0.4, 0.55, 1)
+shader_parameter/horizon_color = Color(0.76, 0.75, 0.7, 1)
+shader_parameter/ground_color = Color(0.45, 0.5, 0.51, 1)
+shader_parameter/haze = 0.7
+shader_parameter/cloud_color = Color(0.93, 0.92, 0.89, 1)
+shader_parameter/clouds = 0.45
+shader_parameter/sun_size = 1.6
+shader_parameter/sun_glow = 0.8
+shader_parameter/night = 0.0
+shader_parameter/evening = 0.0
+shader_parameter/rain = 0.0
+shader_parameter/rain_color = Color(0.6, 0.63, 0.65, 1)
+shader_parameter/night_color = Color(0.13, 0.17, 0.29, 1)
+shader_parameter/city_glow = Color(0.52, 0.38, 0.29, 1)
+shader_parameter/evening_color = Color(1, 0.42, 0.16, 1)
+
+[sub_resource type="Sky" id="Sky"]
+sky_material = SubResource("SkyMaterial")
+
+[resource]
+background_mode = 2
+sky = SubResource("Sky")
+ambient_light_source = 3
+ambient_light_color = Color(0.75, 0.8, 0.9, 1)
+ambient_light_sky_contribution = 0.7
+ambient_light_energy = 0.6
+tonemap_mode = 3
+tonemap_exposure = 0.9
+tonemap_white = 6.0
+ssr_enabled = true
+ssao_enabled = true
+ssao_radius = 1.5
+ssao_intensity = 2.5
+ssao_light_affect = 0.15
+glow_enabled = true
+glow_intensity = 0.35
+glow_hdr_threshold = 1.1
+fog_enabled = true
+fog_light_color = Color(0.72, 0.71, 0.67, 1)
+fog_light_energy = 0.5
+fog_density = 0.001
+fog_sky_affect = 0.0
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.0001
+volumetric_fog_sky_affect = 0.0
